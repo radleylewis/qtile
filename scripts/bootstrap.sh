@@ -34,13 +34,14 @@ write_root() {
 echo "== packages (official repos)"
 run sudo pacman -S --needed \
 	qtile xorg-xwayland python-psutil python-dbus-fast \
-	alacritty rofi rofi-calc rofi-emoji cliphist wtype wl-clipboard \
+	alacritty rofi rofi-calc rofi-emoji cliphist wtype wl-clipboard xclip \
 	mako libnotify brightnessctl playerctl grim slurp wev \
 	pipewire pipewire-pulse wireplumber \
 	kanshi swayidle swaylock swaybg gammastep \
 	xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk \
-	bluez bluez-utils \
-	ttf-jetbrains-mono-nerd papirus-icon-theme
+	bluez bluez-utils chrony chrony-openrc \
+	ttf-jetbrains-mono-nerd papirus-icon-theme gnome-keyring seahorse lxqt-policykit \
+	thunar thunar-volman gvfs udisks2
 
 echo "== packages (AUR)"
 if command -v paru >/dev/null; then
@@ -65,6 +66,7 @@ Keywords=wm;tiling"
 
 echo "== services and groups"
 run sudo rc-update add bluetoothd default
+run sudo rc-update add chrony default # clock sync (NTP)
 # libinput-gestures reads touchpad events directly
 id -nG | grep -qw input || run sudo gpasswd -a "$USER" input
 

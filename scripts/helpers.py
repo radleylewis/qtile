@@ -46,9 +46,18 @@ def take_screenshot(_qtile):
     os.makedirs(IMAGE_DIR, exist_ok=True)
     out = timestamp_file("screenshot", "png", IMAGE_DIR)
 
-    # Save to file and copy to the clipboard
+    # Save to file and copy to the clipboard. Qtile doesn't bridge the Wayland and
+    # X11 (Xwayland) clipboards, so copy to both: apps reading via xclip (e.g.
+    # Claude Code's image paste) only see the X11 one.
     subprocess.Popen(
-        ["sh", "-c", 'grim "$1" && wl-copy --type image/png < "$1"', "sh", out]
+        [
+            "sh",
+            "-c",
+            'grim "$1" && wl-copy --type image/png < "$1"'
+            ' && xclip -selection clipboard -t image/png -i "$1"',
+            "sh",
+            out,
+        ]
     )
 
     notify("Screenshot Taken", f"{out}\nCopied to clipboard")
