@@ -68,4 +68,6 @@ swayidle -w \
 	timeout $dim_timeout "current=\$(brightnessctl g); max=\$(brightnessctl m); percent=\$((current * 100 / max)); if [ \$percent -gt $DIM_VALUE ]; then brightnessctl g > $BRIGHTNESS_FILE && brightnessctl -q set ${DIM_VALUE}%; fi" \
 	resume "[ -f $BRIGHTNESS_FILE ] && brightnessctl -q set \$(cat $BRIGHTNESS_FILE)" \
 	timeout $lock_timeout "$HOME/.config/qtile/scripts/sleep.sh" \
-	resume "[ -f $BRIGHTNESS_FILE ] && brightnessctl -q set \$(cat $BRIGHTNESS_FILE)" &
+	resume "[ -f $BRIGHTNESS_FILE ] && brightnessctl -q set \$(cat $BRIGHTNESS_FILE)" \
+	before-sleep "pgrep -x swaylock >/dev/null || swaylock -f -i $HOME/.config/qtile/assets/wallpapers/lock_screen.jpg" \
+	lock "pgrep -x swaylock >/dev/null || swaylock -f -i $HOME/.config/qtile/assets/wallpapers/lock_screen.jpg" &
