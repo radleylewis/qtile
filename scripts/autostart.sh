@@ -53,9 +53,8 @@ lxqt-policykit-agent &
 # low-battery warnings (15% / 5%), suspend at 3%
 "$HOME/.config/qtile/scripts/battery-watch.sh" &
 
-# CheckWealth's market data service and its database (prices, exchange rates), in podman.
-# Run from the project folder so podman-compose finds its .env (API keys).
-(cd "$HOME/Projects/checkwealth" && podman-compose up -d) &
+# machine-local extras, not in git (create scripts/autostart.local.sh to use)
+[ -x "$HOME/.config/qtile/scripts/autostart.local.sh" ] && "$HOME/.config/qtile/scripts/autostart.local.sh"
 
 # idle/lock
 dim_timeout=120  # 2 minutes to dim
