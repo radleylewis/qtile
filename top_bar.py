@@ -1,8 +1,18 @@
+from datetime import datetime
+
 from libqtile import bar, widget
 
 from assets.constants import Colours, FONT_TYPE, GRAPHICS_DIR
 from utils.audio import get_audio_output_device
 from utils.hardware import batteries, has_bluetooth, wifi_interface
+
+
+def clock_text():
+    """e.g. "28th Dec 14:05" (strftime has no ordinal suffix)."""
+    now = datetime.now()
+    day = now.day
+    suffix = "th" if 11 <= day % 100 <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+    return f"{day}{suffix} {now:%b %H:%M}"
 
 
 def _divider():
@@ -25,7 +35,7 @@ def _wifi_widgets():
         widget.WlanIw(
             format="{essid} {quality}%",
             font=FONT_TYPE,
-            fontsize=13,
+            fontsize=15,
             interface=interface,
             background=Colours.BACKGROUND,
         ),
@@ -44,7 +54,7 @@ def _bluetooth_widgets():
         ),
         widget.Bluetooth(  # default adapter_paths=[] shows every adapter
             padding=8,
-            fontsize=13,
+            fontsize=15,
             background=Colours.BACKGROUND,
         ),
         _divider(),
@@ -70,7 +80,7 @@ def _battery_widgets():
                 background=Colours.BACKGROUND,
                 foreground=Colours.WHITE,
                 format="{percent:2.0%}",
-                fontsize=13,
+                fontsize=15,
                 low_foreground=Colours.WARNING,
                 low_percentage=0.2,
             ),
@@ -123,7 +133,7 @@ def make_top_bar():
                 foreground=Colours.WHITE,
                 fmt="{}",
                 font=FONT_TYPE,
-                fontsize=13,
+                fontsize=15,
             ),
             widget.Image(
                 filename=f"{GRAPHICS_DIR}/bar_semi_circle_right.svg",
@@ -135,7 +145,7 @@ def make_top_bar():
                 font=FONT_TYPE,
                 foreground=Colours.WHITE,
                 empty_group_string="Desktop",
-                fontsize=13,
+                fontsize=15,
             ),
             widget.Image(
                 background=Colours.DARKER_BACKGROUND,
@@ -153,7 +163,7 @@ def make_top_bar():
                 format="{load_percent}%",
                 foreground=Colours.WHITE,
                 background=Colours.BACKGROUND,
-                fontsize=13,
+                fontsize=15,
                 max_chars=6,
             ),
             widget.Image(
@@ -171,7 +181,7 @@ def make_top_bar():
                 format="{MemUsed: .0f}{mm}",
                 foreground=Colours.WHITE,
                 font=FONT_TYPE,
-                fontsize=13,
+                fontsize=15,
                 update_interval=5,
             ),
             widget.Image(
@@ -208,13 +218,15 @@ def make_top_bar():
                 font=FONT_TYPE,
                 background=Colours.BACKGROUND,
                 foreground=Colours.WHITE,
-                fontsize=13,
+                fontsize=15,
             ),
             widget.Image(
                 filename=f"{GRAPHICS_DIR}/bar_divider_6.svg",
                 background=Colours.BACKGROUND,
             ),
-            widget.Clock(
+            widget.GenPollText(
+                func=clock_text,
+                update_interval=5,
                 background=Colours.HIGHLIGHT,
                 foreground=Colours.BLACK,
                 font=FONT_TYPE,

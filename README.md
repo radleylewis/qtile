@@ -9,13 +9,13 @@ A Qtile Wayland desktop configuration for Artix Linux with OpenRC.
 **Window manager and Wayland:**
 
 ```bash
-sudo pacman -S qtile xorg-xwayland
+sudo pacman -S qtile xorg-xwayland alacritty
 ```
 
 **Launcher and utilities:**
 
 ```bash
-sudo pacman -S rofi rofi-calc rofi-emoji cliphist wtype mako brightnessctl playerctl grim slurp wl-clipboard
+sudo pacman -S rofi rofi-calc rofi-emoji cliphist wtype mako libnotify brightnessctl playerctl grim slurp wl-clipboard
 ```
 
 **Audio:**
@@ -27,7 +27,13 @@ sudo pacman -S pipewire pipewire-pulse wireplumber
 **Display and idle:**
 
 ```bash
-sudo pacman -S kanshi swayidle swaylock swaybg
+sudo pacman -S kanshi swayidle swaylock swaybg gammastep
+```
+
+**Desktop services (portals, keyring, admin prompts, file manager):**
+
+```bash
+sudo pacman -S xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk gnome-keyring lxqt-policykit thunar thunar-volman gvfs udisks2
 ```
 
 **Bluetooth:**
@@ -36,16 +42,24 @@ sudo pacman -S kanshi swayidle swaylock swaybg
 paru -S bluetuith
 ```
 
+**Touchpad gestures (3-finger swipe between groups):**
+
+```bash
+paru -S libinput-gestures
+```
+
 **Fonts:**
 
 ```bash
-sudo pacman -S ttf-jetbrains-mono-nerd
+sudo pacman -S ttf-mononoki-nerd ttf-jetbrains-mono-nerd
 ```
+
+The bar uses Mononoki; rofi, mako and alacritty use JetBrains Mono.
 
 **Python dependencies:**
 
 ```bash
-sudo pacman -S python-psutil
+sudo pacman -S python-psutil python-dbus-fast
 ```
 
 ---
@@ -69,6 +83,14 @@ printf '[Sleep]\nSuspendState=freeze\n' | sudo tee /etc/elogind/sleep.conf.d/20-
 ```
 
 Without this file, idle suspend falls back to S3 and the laptop won't wake properly.
+
+**No suspend while docked.** With an external monitor connected, idle and the power
+menu's "Sleep" only lock (`scripts/is-docked.sh`). On waking, the monitor reconnects and
+qtile 0.37.1 never gives the keyboard back to the lock screen, so it can't be unlocked.
+The low-battery suspend at 3% still applies.
+
+**Lock wallpaper** is set in `~/.config/swaylock/config` (`image=`), so every swaylock
+call (idle, before sleep, power menu, low battery) uses it without passing `-i`.
 
 **Log in with "Qtile (Wayland, D-Bus)".** `/usr/share/wayland-sessions/qtile-dbus.desktop` runs
 `dbus-run-session qtile start -b wayland`, giving qtile and everything it starts one
@@ -189,6 +211,14 @@ A cheatsheet can be generated from `config.py` with `python scripts/cheatsheet.p
 | `XF86MonBrightnessDown` | Brightness down |
 | `XF86Go` | Unblock Bluetooth |
 | `Cancel` | Block Bluetooth |
+
+### Notifications
+
+| Shortcut | Action |
+|----------|--------|
+| `Super + x` | Dismiss notification |
+| `Super + Shift + x` | Dismiss all notifications |
+| ``Super + ` `` | Restore last dismissed notification |
 
 ### System
 
