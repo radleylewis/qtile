@@ -1,6 +1,6 @@
 import os
 
-FONT_TYPE = "JetBrains Mono Bold"
+FONT_TYPE = "Mononoki Nerd Font Bold"
 
 # Resolved from this file, so it works wherever the config lives.
 GRAPHICS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "graphics")

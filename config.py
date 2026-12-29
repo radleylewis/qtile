@@ -72,6 +72,14 @@ def show_bars_when_unlocked():
     _show_bars(True)
 
 
+# A monitor that reconnects while locked (e.g. waking from suspend while docked) gets a
+# new screen and a new, visible bar: hide it again, or it covers the lock screen.
+@hook.subscribe.screens_reconfigured
+def keep_bars_hidden_while_locked():
+    if qtile.locked:
+        _show_bars(False)
+
+
 # Bluetooth Manager
 @hook.subscribe.client_new
 def center_bluetuith(client):
@@ -89,6 +97,8 @@ def center_bluetuith(client):
 
 keys = [
     # ROFI SCRIPTS
+    # (share.rasi closes menus after 10s idle; -timeout-delay 0 turns that off for the
+    # ones you read or browse: calculator, files, clipboard, emoji, cheatsheet)
     Key(
         [meta],
         "space",
@@ -98,13 +108,13 @@ keys = [
     Key(
         [meta],
         "c",
-        lazy.spawn("rofi -show calc -modi calc -no-show-match -no-sort"),
+        lazy.spawn("rofi -show calc -modi calc -no-show-match -no-sort -timeout-delay 0"),
         desc="Calculator",
     ),
     Key(
         [meta, "shift"],
         "f",
-        lazy.spawn("rofi -show filebrowser -show-hidden"),
+        lazy.spawn("rofi -show filebrowser -show-hidden -timeout-delay 0"),
         desc="File browser",
     ),
     Key([meta, "shift"], "r", lazy.spawn("rofi -show run"), desc="Run command"),
@@ -113,7 +123,7 @@ keys = [
         [meta],
         "v",
         lazy.spawn(
-            "cliphist list | rofi -dmenu -i -p Clipboard -display-columns 2"
+            "cliphist list | rofi -dmenu -i -p Clipboard -display-columns 2 -timeout-delay 0"
             " | cliphist decode | wl-copy",
             shell=True,
         ),
@@ -122,7 +132,7 @@ keys = [
     Key(
         [meta],
         "period",
-        lazy.spawn("rofi -modi emoji -show emoji"),
+        lazy.spawn("rofi -modi emoji -show emoji -timeout-delay 0"),
         desc="Emoji picker",
     ),
     Key(
@@ -130,7 +140,7 @@ keys = [
         "slash",
         lazy.spawn(
             f"python3 {XDG_CONFIG_DIR}/qtile/scripts/cheatsheet.py --plain"
-            " | rofi -dmenu -i -p Keys -theme-str 'window {width: 900px;}'",
+            " | rofi -dmenu -i -p Keys -timeout-delay 0 -theme-str 'window {width: 900px;}'",
             shell=True,
         ),
         desc="Keybinding cheatsheet",
@@ -283,7 +293,7 @@ keys = [
 
 groups = [Group(str(i)) for i in range(1, 6)]  # main screen groups
 
-for g in groups:  # exclude laptop group
+for g in groups:
     keys.extend(
         [
             Key([meta], g.name, lazy.group[g.name].toscreen(), desc=f"Switch to group {g.name}"),
@@ -334,7 +344,7 @@ layouts = [
 
 widget_defaults = dict(
     font=FONT_TYPE,
-    fontsize=13,
+    fontsize=15,
     padding=3,
 )
 
@@ -402,10 +412,6 @@ auto_fullscreen = True
 focus_on_window_activation = "smart"
 reconfigure_screens = True
 
-# If things like steam games want to auto-minimize themselves when losing
-# focus, should we respect this or not?
-auto_minimize = True
-
 # When using the Wayland backend, this can be used to configure input devices.
 wl_input_rules = {
     "type:touchpad": {
@@ -418,13 +424,3 @@ wl_input_rules = {
 # xcursor theme (string or None) and size (integer) for Wayland backend
 wl_xcursor_theme = "Adwaita"  # same as GTK (gsettings cursor-theme)
 wl_xcursor_size = 24
-
-# XXX: Gasp! We're lying here. In fact, nobody really uses or cares about this
-# string besides java UI toolkits; you can see several discussions on the
-# mailing lists, GitHub issues, and other WM documentation that suggest setting
-# this string if your java app doesn't work correctly. We may as well just lie
-# and say that we're a working one by default.
-#
-# We choose LG3D to maximize irony: it is a 3D non-reparenting WM written in
-# java that happens to be on java's whitelist.
-wmname = "LG3D"

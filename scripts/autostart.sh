@@ -53,10 +53,9 @@ lxqt-policykit-agent &
 # low-battery warnings (15% / 5%), suspend at 3%
 "$HOME/.config/qtile/scripts/battery-watch.sh" &
 
-# desktop portals (screen sharing, file dialogs): they live in /usr/lib, not on PATH
-/usr/lib/xdg-desktop-portal-wlr &
-sleep 1
-/usr/lib/xdg-desktop-portal &
+# CheckWealth's market data service and its database (prices, exchange rates), in podman.
+# Run from the project folder so podman-compose finds its .env (API keys).
+(cd "$HOME/Projects/checkwealth" && podman-compose up -d) &
 
 # idle/lock
 dim_timeout=120  # 2 minutes to dim
@@ -69,5 +68,5 @@ swayidle -w \
 	resume "[ -f $BRIGHTNESS_FILE ] && brightnessctl -q set \$(cat $BRIGHTNESS_FILE)" \
 	timeout $lock_timeout "$HOME/.config/qtile/scripts/sleep.sh" \
 	resume "[ -f $BRIGHTNESS_FILE ] && brightnessctl -q set \$(cat $BRIGHTNESS_FILE)" \
-	before-sleep "pgrep -x swaylock >/dev/null || swaylock -f -i $HOME/.config/qtile/assets/wallpapers/lock_screen.jpg" \
-	lock "pgrep -x swaylock >/dev/null || swaylock -f -i $HOME/.config/qtile/assets/wallpapers/lock_screen.jpg" &
+	before-sleep "pgrep -x swaylock >/dev/null || swaylock -f" \
+	lock "pgrep -x swaylock >/dev/null || swaylock -f" &
