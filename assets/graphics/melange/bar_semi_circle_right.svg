@@ -1,0 +1,8 @@
+ <svg height="200" width="200" xmlns="http://www.w3.org/2000/svg">
+     <defs>
+    <filter id="f2" width="150" height="150">
+      <feDropShadow dx="12" dy="" stdDeviation="2" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+  <circle r="100" cx="0" cy="100" fill="#292522" filter="url(#f2)" />
+</svg>

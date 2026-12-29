@@ -20,8 +20,8 @@ gnome-keyring-daemon --start --components=secrets
 # screens: managed by kanshi
 kanshi &
 
-# Wallpapers per monitor
-swaybg -m fill -i "$XDG_CONFIG_HOME/qtile/assets/wallpapers/background.jpg" &
+# colour theme (bar, rofi, mako) and its wallpaper; switch with scripts/theme.sh
+"$XDG_CONFIG_HOME/qtile/scripts/theme.sh" --startup
 
 # Start notification daemon
 mako &

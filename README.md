@@ -104,6 +104,24 @@ into the laptop directly. (Fix: reflash the Thunderbolt chip, see Libreboot's
 
 ---
 
+## Themes
+
+Two colour themes, **melange** (default) and **electric**, cover the bar, rofi, mako and
+the wallpaper. Switch with:
+
+```bash
+sh ~/.config/qtile/scripts/theme.sh            # toggle (or Super + Shift + t)
+sh ~/.config/qtile/scripts/theme.sh electric   # or pick one
+```
+
+Palettes live in `assets/constants.py`, `assets/graphics/<theme>/` (the bar graphics have
+their colours baked in), `assets/wallpapers/<theme>.jpg`, `~/.config/rofi/palettes/` and
+`~/.config/mako/themes/`. The active theme is kept in `~/.config/qtile/theme`, and the
+script links rofi's `palette.rasi` and mako's `theme` to it (all gitignored). Terminal
+tools (alacritty, tmux, nvim) stay melange; swaylock keeps its own colours.
+
+---
+
 ## Checking changes
 
 After editing, validate the config before reloading (`Super + Ctrl + r`):
@@ -138,6 +156,7 @@ A cheatsheet can be generated from `config.py` with `python scripts/cheatsheet.p
 | `Super + Shift + f` | File browser |
 | `Super + Shift + r` | Run command |
 | `Super + Escape` | Power menu |
+| `Super + Shift + t` | Toggle colour theme (electric / melange) |
 | `Super + p` | Performance profile |
 | `Super + a` | Audio output |
 | `Super + i` | Microphone input |

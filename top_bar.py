@@ -93,11 +93,11 @@ def make_top_bar():
         [
             widget.Spacer(
                 length=12,
-                background=Colours.HIGHLIGHT,
+                background=Colours.CAP,
             ),
             widget.Image(
                 filename=f"{GRAPHICS_DIR}/logo.png",
-                background=Colours.HIGHLIGHT,
+                background=Colours.CAP,
             ),
             widget.Image(
                 filename=f"{GRAPHICS_DIR}/bar_shadow_divider_up.svg",
@@ -107,7 +107,7 @@ def make_top_bar():
                 fontsize=18,
                 borderwidth=3,
                 highlight_method="border",
-                active=Colours.GOLD,
+                active=Colours.GROUP_OCCUPIED,
                 block_highlight_text_color=Colours.WHITE,
                 inactive=Colours.GREY,
                 background=Colours.DARKER_BACKGROUND,
@@ -227,14 +227,14 @@ def make_top_bar():
             widget.GenPollText(
                 func=clock_text,
                 update_interval=5,
-                background=Colours.HIGHLIGHT,
-                foreground=Colours.BLACK,
+                background=Colours.CAP,
+                foreground=Colours.CAP_TEXT,
                 font=FONT_TYPE,
                 fontsize=18,
             ),
             widget.Spacer(
                 length=8,
-                background=Colours.HIGHLIGHT,
+                background=Colours.CAP,
             ),
         ],
         size=32,

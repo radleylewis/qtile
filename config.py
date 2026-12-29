@@ -152,6 +152,12 @@ keys = [
         desc="Power menu",
     ),
     Key(
+        [meta, "shift"],
+        "t",
+        lazy.spawn(f"{XDG_CONFIG_DIR}/qtile/scripts/theme.sh"),
+        desc="Toggle colour theme (electric / melange)",
+    ),
+    Key(
         [meta],
         "p",
         lazy.spawn(

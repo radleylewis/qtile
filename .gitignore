@@ -6,3 +6,6 @@ __pycache__/
 
 # machine-local autostart
 scripts/autostart.local.sh
+
+# active colour theme (scripts/theme.sh)
+theme
