@@ -40,7 +40,7 @@ run sudo pacman -S --needed \
 	kanshi swayidle swaylock swaybg gammastep \
 	xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk \
 	bluez bluez-utils chrony chrony-openrc \
-	ttf-jetbrains-mono-nerd papirus-icon-theme gnome-keyring seahorse lxqt-policykit \
+	ttf-mononoki-nerd ttf-jetbrains-mono-nerd papirus-icon-theme gnome-keyring seahorse lxqt-policykit \
 	thunar thunar-volman gvfs udisks2
 
 echo "== packages (AUR)"
